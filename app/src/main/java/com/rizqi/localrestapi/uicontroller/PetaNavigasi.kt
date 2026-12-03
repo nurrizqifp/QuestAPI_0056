@@ -9,9 +9,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.rizqi.localrestapi.uicontroller.route.DestinasiDetail
+import com.rizqi.localrestapi.uicontroller.route.DestinasiEdit
 import com.rizqi.localrestapi.uicontroller.route.DestinasiEntry
 import com.rizqi.localrestapi.uicontroller.route.DestinasiHome
 import com.rizqi.localrestapi.view.DetailSiswaScreen
+import com.rizqi.localrestapi.view.EditSiswaScreen
 import com.rizqi.localrestapi.view.EntrySiswaScreen
 import com.rizqi.localrestapi.view.HomeScreen
 
@@ -53,8 +55,21 @@ fun HostNavigasi(
             })
         ) {
             DetailSiswaScreen(
-                navigateToEditItem = {},
+                navigateToEditItem = {
+                    navController.navigate("${DestinasiEdit.route}/$it")
+                },
                 navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditSiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
