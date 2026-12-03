@@ -3,11 +3,15 @@ package com.rizqi.localrestapi.uicontroller
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.rizqi.localrestapi.uicontroller.route.DestinasiDetail
 import com.rizqi.localrestapi.uicontroller.route.DestinasiEntry
 import com.rizqi.localrestapi.uicontroller.route.DestinasiHome
+import com.rizqi.localrestapi.view.DetailSiswaScreen
 import com.rizqi.localrestapi.view.EntrySiswaScreen
 import com.rizqi.localrestapi.view.HomeScreen
 
@@ -31,11 +35,25 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/$it")
+                }
             )
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = {},
                 navigateBack = { navController.navigate(DestinasiHome.route) }
             )
         }
