@@ -25,11 +25,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.rizqi.localrestapi.R
+import com.rizqi.localrestapi.modeldata.DetailSiswa
+import com.rizqi.localrestapi.modeldata.UIStateSiswa
 import com.rizqi.localrestapi.uicontroller.route.DestinasiEntry
-import com.rizqi.localrestapi.viewmodel.DetailSiswa
 import com.rizqi.localrestapi.viewmodel.EntryViewModel
 import com.rizqi.localrestapi.viewmodel.PenyediaViewModel
-import com.rizqi.localrestapi.viewmodel.UIStateSiswa
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
