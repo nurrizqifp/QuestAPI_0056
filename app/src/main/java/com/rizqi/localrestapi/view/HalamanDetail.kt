@@ -79,6 +79,7 @@ fun DetailSiswaScreen(
         val coroutineScope = rememberCoroutineScope()
         BodyDetailDataSiswa(
             statusUIDetail = viewModel.statusUIDetail,
+            retryAction = viewModel::getSatuSiswa,
             onDelete = {
                 coroutineScope.launch {
                     viewModel.hapusSatuSiswa()
@@ -95,6 +96,7 @@ fun DetailSiswaScreen(
 @Composable
 private fun BodyDetailDataSiswa(
     statusUIDetail: StatusUIDetail,
+    retryAction: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -113,7 +115,7 @@ private fun BodyDetailDataSiswa(
             }
             is StatusUIDetail.Loading -> LoadingScreen(modifier = Modifier.fillMaxWidth())
             is StatusUIDetail.Error -> ErrorScreen(
-                retryAction = {},
+                retryAction = retryAction,
                 modifier = Modifier.fillMaxWidth()
             )
         }
